@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajgad Tea House - Laxmi Road, Pune</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #fdfbf7;
+        }
+
+        /* Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #b45309;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #b45309;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            padding: 180px 20px 120px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 22px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #d97706;
+            color: white;
+            padding: 14px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            background-color: #b45309;
+            transform: translateY(-2px);
+        }
+
+        /* Menu / Beverages Section */
+        .menu-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-info h3 {
+            font-size: 20px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .menu-info p {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #b45309;
+            margin-top: auto;
+        }
+
+        /* About / Owners Section */
+        .about-section {
+            background-color: #fef3c7;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .owners-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .owner-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            min-width: 280px;
+            border-top: 4px solid #d97706;
+        }
+
+        .owner-card h4 {
+            font-size: 18px;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .owner-card a {
+            color: #b45309;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .owner-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: #ffffff;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+            font-size: 18px;
+            color: #4b5563;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e1b4b;
+            color: #f3f4f6;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">👑 RAJGAD TEA HOUSE</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#menu">Main Menu</a></li>
+                    <li><a href="#owners">संपर्क (Contact)</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Rajgad Tea House</h1>
+        <p>एकदा प्याल तर कधीच विसरणार नाही! Your favorite refreshment stop on Laxmi Road, Tulsibaug.</p>
+        <a href="#menu" class="btn">मेन्यू पहा (View Menu)</a>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">आपला मेन्यू (Our Menu)</h2>
+        <p class="section-subtitle">Freshly prepared, rich taste, pocket-friendly pricing</p>
+        
+        <div class="grid">
+            <!-- Item 1: Tea -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=400&q=80" alt="Special Chai" class="menu-img">
+                <div class="menu-info">
+                    <div>
+                        <h3>Special चहा (Tea)</h3>
+                        <p>Our signature hot brewed tea made with standard rich spices, perfect for a quick shopping break.</p>
+                    </div>
+                    <div class="price">₹15</div>
+                </div>
+            </div>
+            <!-- Item 2: Normal Coffee -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80" alt="Normal Coffee" class="menu-img">
+                <div class="menu-info">
+                    <div>
+                        <h3>Normal कॉफी (Coffee)</h3>
+                        <p>Creamy, warm, and perfectly balanced milk coffee to instantly boost your energy.</p>
+                    </div>
+                    <div class="price">₹15</div>
+                </div>
+            </div>
+            <!-- Item 3: Black Coffee -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80" alt="Black Coffee" class="menu-img">
+                <div class="menu-info">
+                    <div>
+                        <h3>कडक Black कॉफी</h3>
+                        <p>Strong, aromatic, and bold hot black coffee brewed pure without any milk.</p>
+                    </div>
+                    <div class="price">₹15</div>
+                </div>
+            </div>
+            <!-- Item 4: Green Tea -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?auto=format&fit=crop&w=400&q=80" alt="Green Tea" class="menu-img">
+                <div class="menu-info">
+                    <div>
+                        <h3>Green Tea (ग्रीन टी)</h3>
+                        <p>A light, refreshing, and completely healthy herbal green tea full of antioxidants.</p>
+                    </div>
+                    <div class="price">₹15</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Owners & Contact Section -->
+    <section id="owners" class="about-section">
+        <div class="about-container">
+            <h2 class="section-title">मालक आणि संपर्क (Owners & Contact)</h2>
+            <p style="font-size: 18px; color: #4b5563; margin-top: 15px;">
+                काही शंका किंवा मोठ्या ऑर्डर्ससाठी थेट संपर्क साधा.
+            </p>
+            
+            <div class="owners-grid">
+                <div class="owner-card">
+                    <h4>तानाजी घाटे (Tanhaji Ghate)</h4>
+                    <p style="color:#6b7280; font-size:14px; margin-bottom:10px;">Co-Owner</p>
+                    <a href="tel:8806366328">📞 कॉल करा: 8806366328</a>
+                </div>
+                <div class="owner-card">
+                    <h4>शत्रुघ्न दर्डिगे (Shatrughan Dardige)</h4>
+                    <p style="color:#6b7280; font-size:14px; margin-bottom:10px;">Co-Owner</p>
+                    <a href="tel:8888640490">📞 कॉल करा: 8888640490</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="contact">
+        <div class="contact-details">
+            <p style="font-size: 22px; font-weight: bold; margin-bottom: 10px; color: #1f2937;">📍 पत्ता (Our Address)</p>
+            <p><strong>लक्ष्मी रोड, तुळशीबागेजवळ, पुणे, महाराष्ट्र</strong></p>
+            <p style="margin-top: 5px; color: #6b7280; font-size: 16px;">Laxmi Road, Near Tulsibaug, Pune</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 RAJGAD TEA HOUSE. All Rights Reserved.</p>
+        <p style="font-size: 12px; margin-top: 5px; color: #9ca3af;">पुणेकरांची हक्काची चहाची गादी!</p>
+    </footer>
+
+</body>
+</html>
